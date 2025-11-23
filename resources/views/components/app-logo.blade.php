@@ -1,0 +1,1 @@
+<img src="{{ asset('padifx.png') }}" alt="Logo" class="w-full h-full object-contain">
