@@ -14,27 +14,26 @@
         <a href="{{ route('dashboard') }}"
             class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors group {{ request()->routeIs('dashboard') ? 'bg-primary/10 text-primary' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
             <i
-                class="fa-solid fa-home w-5 text-center {{ request()->routeIs('dashboard') ? '' : 'text-gray-400 group-hover:text-primary' }}"></i>
-            <span class="font-medium">Dashboard</span>
+                class="fa-solid fa-chart-line w-5 text-center {{ request()->routeIs('dashboard') ? '' : 'text-gray-400 group-hover:text-primary' }}"></i>
+            <span class="font-medium">Portfolio</span>
         </a>
-        <a href="{{ route('payment.show') }}"
-            class="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-lg transition-colors group">
-            <i class="fa-solid fa-wallet w-5 text-center text-gray-400 group-hover:text-primary transition-colors"></i>
-            <span class="font-medium">Payment</span>
+        <a href="{{ route('transactions.index') }}"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors group {{ request()->routeIs('transactions.*') ? 'bg-primary/10 text-primary' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+            <i
+                class="fa-solid fa-list-ul w-5 text-center {{ request()->routeIs('transactions.*') ? '' : 'text-gray-400 group-hover:text-primary' }}"></i>
+            <span class="font-medium">Transactions</span>
         </a>
-        <a href="#"
-            class="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-lg transition-colors group">
-            <i class="fa-solid fa-users w-5 text-center text-gray-400 group-hover:text-primary transition-colors"></i>
-            <span class="font-medium">Customers</span>
+        <a href="{{ route('correlations') }}"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors group {{ request()->routeIs('correlations') ? 'bg-primary/10 text-primary' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+            <i
+                class="fa-solid fa-network-wired w-5 text-center {{ request()->routeIs('correlations') ? '' : 'text-gray-400 group-hover:text-primary' }}"></i>
+            <span class="font-medium">Correlations</span>
         </a>
-        <a href="#"
-            class="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-lg transition-colors group">
-            <div class="relative">
-                <i
-                    class="fa-solid fa-message w-5 text-center text-gray-400 group-hover:text-primary transition-colors"></i>
-                <span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-            </div>
-            <span class="font-medium">Message</span>
+        <a href="{{ route('locations') }}"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors group {{ request()->routeIs('locations') ? 'bg-primary/10 text-primary' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+            <i
+                class="fa-solid fa-wallet w-5 text-center {{ request()->routeIs('locations') ? '' : 'text-gray-400 group-hover:text-primary' }}"></i>
+            <span class="font-medium">Wallets & Locations</span>
         </a>
 
         <p class="px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider mt-6 mb-2">Tools</p>
@@ -45,18 +44,6 @@
                 class="fa-solid fa-box w-5 text-center {{ request()->routeIs('products.*') ? '' : 'text-gray-400 group-hover:text-primary' }}"></i>
             <span class="font-medium">Products</span>
         </a>
-        <a href="#"
-            class="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-lg transition-colors group">
-            <i
-                class="fa-solid fa-file-invoice w-5 text-center text-gray-400 group-hover:text-primary transition-colors"></i>
-            <span class="font-medium">Invoice</span>
-        </a>
-        <a href="#"
-            class="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-lg transition-colors group">
-            <i
-                class="fa-solid fa-chart-pie w-5 text-center text-gray-400 group-hover:text-primary transition-colors"></i>
-            <span class="font-medium">Analytics</span>
-        </a>
 
         <p class="px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider mt-6 mb-2">Support</p>
 
@@ -65,18 +52,6 @@
             <i
                 class="fa-solid fa-gear w-5 text-center {{ request()->routeIs('settings.*') ? '' : 'text-gray-400 group-hover:text-primary' }}"></i>
             <span class="font-medium">Settings</span>
-        </a>
-        <a href="#"
-            class="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-lg transition-colors group">
-            <i
-                class="fa-solid fa-shield-halved w-5 text-center text-gray-400 group-hover:text-primary transition-colors"></i>
-            <span class="font-medium">Security</span>
-        </a>
-        <a href="#"
-            class="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-lg transition-colors group">
-            <i
-                class="fa-solid fa-circle-question w-5 text-center text-gray-400 group-hover:text-primary transition-colors"></i>
-            <span class="font-medium">Help</span>
         </a>
     </nav>
 

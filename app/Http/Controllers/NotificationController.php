@@ -10,8 +10,13 @@ class NotificationController extends Controller
     /**
      * Display the security settings page
      */
-    public function index()
+    public function index(Request $request)
     {
+        if ($request->wantsJson()) {
+            $notifications = Auth::user()->notifications()->latest()->take(20)->get();
+            return response()->json(['data' => $notifications]);
+        }
+
         return view('profile.notifications');
     }
 

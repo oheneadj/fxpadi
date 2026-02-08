@@ -97,7 +97,24 @@ class User extends Authenticatable
     public function teams()
     {
         return $this->belongsToMany(Team::class, 'team_members')
-            ->withPivot('role', 'status')
             ->withTimestamps();
+    }
+
+    public function locations()
+    {
+        return $this->hasMany(Location::class);
+    }
+
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
+    /**
+     * Get the user's holdings
+     */
+    public function holdings()
+    {
+        return $this->hasMany(Holding::class);
     }
 }

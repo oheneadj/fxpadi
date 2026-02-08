@@ -4,6 +4,11 @@
         <i class="fa-solid fa-house text-lg"></i>
         <span class="text-[10px] font-medium">Home</span>
     </a>
+    <a href="{{ route('transactions.index') }}"
+        class="flex flex-col items-center gap-1 {{ request()->routeIs('transactions.*') ? 'text-primary' : 'text-gray-400 hover:text-primary' }}">
+        <i class="fa-solid fa-list-ul text-lg"></i>
+        <span class="text-[10px] font-medium">Transact</span>
+    </a>
     <a href="{{ route('products.index') }}"
         class="flex flex-col items-center gap-1 {{ request()->routeIs('products.*') ? 'text-primary' : 'text-gray-400 hover:text-primary' }}">
         <i class="fa-solid fa-box text-lg"></i>

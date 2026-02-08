@@ -10,19 +10,29 @@ Route::get('/design-system', function () {
     return view('design-system');
 })->name('design-system');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth'])->name('dashboard');
+Route::get('/home', function () {
+    return redirect()->route('dashboard');
+})->name('home');
+
+Route::get('/dashboard', \App\Livewire\Portfolio\Dashboard::class)->middleware(['auth'])->name('dashboard');
+Route::get('/assets/{assetId}', \App\Livewire\Portfolio\AssetDetails::class)->middleware(['auth'])->name('asset.details');
+Route::get('/correlations', \App\Livewire\Portfolio\Correlations::class)->middleware(['auth'])->name('correlations');
+Route::get('/transactions', \App\Livewire\Portfolio\Transactions::class)->middleware(['auth'])->name('transactions.index');
+Route::get('/portfolio/assets/{asset}', \App\Livewire\Portfolio\AssetDetails::class)->middleware(['auth'])->name('portfolio.assets.show');
 
 Route::middleware('auth')->group(function () {
     // Profile routes
     Route::get('/profile', [App\Http\Controllers\ProfileController::class, 'index'])->name('profile.index');
+    Route::get('/profile/edit', [App\Http\Controllers\ProfileController::class, 'index'])->name('profile.edit');
     Route::put('/profile', [App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
     Route::post('/profile/avatar', [App\Http\Controllers\ProfileController::class, 'uploadAvatar'])->name('profile.avatar.upload');
     Route::delete('/profile/avatar', [App\Http\Controllers\ProfileController::class, 'deleteAvatar'])->name('profile.avatar.delete');
     Route::get('/profile/password', function () {
         return view('profile.password');
     })->name('profile.password');
+    Route::get('/profile/password/edit', function () {
+        return view('profile.password');
+    })->name('user-password.edit');
     Route::put('/profile/password', [App\Http\Controllers\ProfileController::class, 'updatePassword'])->name('profile.password.update');
 
     Route::get('/profile/team', [App\Http\Controllers\TeamController::class, 'index'])->name('profile.team');
@@ -38,6 +48,7 @@ Route::middleware('auth')->group(function () {
 
     // Security routes
     Route::get('/profile/security', [App\Http\Controllers\SecurityController::class, 'index'])->name('profile.security');
+    Route::get('/profile/security/2fa', [App\Http\Controllers\SecurityController::class, 'index'])->name('two-factor.show');
     Route::post('/profile/security/2fa/enable', [App\Http\Controllers\SecurityController::class, 'enable2FA'])->name('profile.security.2fa.enable');
     Route::post('/profile/security/2fa/confirm', [App\Http\Controllers\SecurityController::class, 'confirm2FA'])->name('profile.security.2fa.confirm');
     Route::delete('/profile/security/2fa/disable', [App\Http\Controllers\SecurityController::class, 'disable2FA'])->name('profile.security.2fa.disable');
@@ -48,6 +59,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile/integrations', [App\Http\Controllers\IntegrationController::class, 'index'])->name('profile.integrations');
     Route::post('/profile/integrations/{service}/toggle', [App\Http\Controllers\IntegrationController::class, 'toggle'])->name('profile.integrations.toggle');
 
+    Route::get('/settings/profile', [App\Http\Controllers\ProfileController::class, 'index'])->name('settings.profile');
+    Route::get('/locations', \App\Livewire\Portfolio\Locations::class)->name('locations');
+    Route::get('/portfolio/wallets/{location}', \App\Livewire\Portfolio\WalletDetails::class)->name('portfolio.wallets.show');
+    Route::get('/settings/alerts', \App\Livewire\Settings\Alerts::class)->name('settings.alerts');
+    Route::get('/settings/notifications', \App\Livewire\Settings\Notifications::class)->name('settings.notifications');
+    Route::get('/settings/appearance', function () {
+        return view('settings.index');
+    })->name('appearance.edit');
     Route::get('/settings', function () {
         return view('settings.index');
     })->name('settings.index');
@@ -66,6 +85,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/notifications/{id}/read', [App\Http\Controllers\NotificationController::class, 'markAsRead'])->name('notifications.read');
     Route::post('/notifications/read-all', [App\Http\Controllers\NotificationController::class, 'markAllAsRead'])->name('notifications.readAll');
     Route::delete('/notifications/{id}', [App\Http\Controllers\NotificationController::class, 'destroy'])->name('notifications.destroy');
+
+    Route::get('/export/transactions', [App\Http\Controllers\ExportController::class, 'transactions'])->name('export.transactions');
+    Route::get('/export/portfolio', [App\Http\Controllers\ExportController::class, 'portfolioPdf'])->name('export.portfolio');
 });
 
 Route::prefix('products')->name('products.')->group(function () {
@@ -83,12 +105,6 @@ Route::prefix('products')->name('products.')->group(function () {
 });
 
 
-
-Route::prefix('settings')->name('settings.')->group(function () {
-    Route::get('/', function () {
-        return view('settings.index');
-    })->name('index');
-});
 
 // Auth Routes
 Route::get('/login', [App\Http\Controllers\AuthController::class, 'showLogin'])
@@ -115,3 +131,15 @@ Route::get('/otp', function () {
 Route::get('/reset-password/{token}', function () {
     return view('auth.reset-password');
 })->name('password.reset');
+
+Route::get('/test-debug', function () {
+    return 'Debug Route Working';
+});
+
+Route::get('/test-layout', function () {
+    return view('test-layout');
+});
+
+Route::get('/test-render', function () {
+    return view('test-render');
+});
